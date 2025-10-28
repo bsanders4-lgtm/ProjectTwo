@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+/* Global variables */
+:root {
+  --base-font: 1rem;
+  --scale-large: 2rem;
+  --scale-medium: 1.25rem;
+  --nav-height: 3.5rem;
+  --max-width-fixed: 960px;
+  --accent: #1f6feb;
+  --muted: #666;
+}
+
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page defaults */
+html,
+body {
+  font-size: var(--base-font);
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  color: #111;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  line-height: 1.6;
+}
+
+/* Single declaration to remove list bullets from nav */
+.main-nav ul {
+  list-style: none;
+}
+
+/* Centered horizontal navigation */
+.main-nav {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--nav-height);
+  border-bottom: 1px solid #dbe5f3;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.main-nav a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #0b3b66;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: background 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  background: rgba(31, 111, 235, 0.08);
+  outline: none;
+}
+
+/* Layout containers */
+.container {
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.fluid {
+  width: 92%;
+  max-width: 1200px;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.fixed {
+  width: var(--max-width-fixed);
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Headings */
+h1 {
+  font-size: var(--scale-large);
+  margin: 1rem 0 0.5rem 0;
+  color: #0b3b66;
+}
+
+h2 {
+  font-size: var(--scale-medium);
+  margin: 1rem 0 0.5rem 0;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0 1rem 0;
+  color: var(--muted);
+}
+
+/* Paragraphs and lists */
+p,
+li {
+  font-size: 1rem;
+  color: #222;
+  margin-bottom: 0.75rem;
+}
+
+ul {
+  margin-left: 1.5rem;
+}
+
+/* Images */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+/* Link styling */
+a {
+  color: var(--accent);
+}
+
+a.external {
+  text-decoration: underline;
+}
+
+/* Page-specific tweaks */
+body.home h1 {
+  color: #1b3764;
+}
+
+body.resume h1 {
+  text-align: center;
+}
+
+body.topic h1 {
+  color: #123;
+}
+
+/* Accessibility focus */
+a:focus {
+  outline: 3px solid rgba(31, 111, 235, 0.3);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (min-width: 60rem) {
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fixed {
+    width: 95%;
+  }
+}
+
